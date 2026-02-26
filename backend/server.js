@@ -16,9 +16,10 @@ connectdb();
 app.use(express.json()); 
 app.use(express.urlencoded({ extended: true }));
 
-app.get('/', (req, res) => {
-    console.log(req)
-    res.send('Hello World!')
+app.get('/', async(req, res) => {
+    let todos = await Todos.find();
+
+    res.send(todos);
 })
 
 app.post('/create', async(req, res) => {
@@ -29,7 +30,7 @@ app.post('/create', async(req, res) => {
         title,
         description
     })
-    
+
     res.send(todo)
 })
 
